@@ -1,0 +1,45 @@
+identity:
+  name: upload_file_base64
+  author: mikoto2000
+  label:
+    en_US: "Upload File Base64"
+    ja_JP: "Base64 ファイルアップロード"
+description:
+  human:
+    en_US: "Uploads a base64-encoded file to the SharePoint site default drive."
+    ja_JP: "Uploads a base64-encoded file to the SharePoint site default drive."
+  llm: Uploads a base64-encoded file to the SharePoint site default drive.
+parameters:
+  - name: siteId
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "SharePoint site ID"
+      ja_JP: "SharePoint site ID"
+    human_description:
+      en_US: "SharePoint site ID in tenant.sharepoint.com,site-guid,web-guid format."
+      ja_JP: "tenant.sharepoint.com,site-guid,web-guid 形式の SharePoint site ID です。"
+  - name: filePath
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Excel file path"
+      ja_JP: "Excel file path"
+    human_description:
+      en_US: "Excel file name or root-relative path in the SharePoint drive."
+      ja_JP: "SharePoint drive 内の Excel ファイル名またはルート相対パスです。"
+  - name: base64Content
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Base64 content"
+      ja_JP: "Base64 content"
+    human_description:
+      en_US: "Base64-encoded file content."
+      ja_JP: "Base64 エンコードされたファイル内容です。"
+extra:
+  python:
+    source: tools/upload_file_base64.py

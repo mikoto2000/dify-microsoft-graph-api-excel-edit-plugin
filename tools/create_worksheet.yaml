@@ -1,0 +1,45 @@
+identity:
+  name: create_worksheet
+  author: mikoto2000
+  label:
+    en_US: "Create Worksheet"
+    ja_JP: "ワークシート作成"
+description:
+  human:
+    en_US: "Creates a worksheet in an Excel workbook."
+    ja_JP: "Creates a worksheet in an Excel workbook."
+  llm: Creates a worksheet in an Excel workbook.
+parameters:
+  - name: siteId
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "SharePoint site ID"
+      ja_JP: "SharePoint site ID"
+    human_description:
+      en_US: "SharePoint site ID in tenant.sharepoint.com,site-guid,web-guid format."
+      ja_JP: "tenant.sharepoint.com,site-guid,web-guid 形式の SharePoint site ID です。"
+  - name: filePath
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Excel file path"
+      ja_JP: "Excel file path"
+    human_description:
+      en_US: "Excel file name or root-relative path in the SharePoint drive."
+      ja_JP: "SharePoint drive 内の Excel ファイル名またはルート相対パスです。"
+  - name: worksheetName
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Worksheet name"
+      ja_JP: "Worksheet name"
+    human_description:
+      en_US: "Worksheet name in the Excel workbook."
+      ja_JP: "Excel workbook 内のワークシート名です。"
+extra:
+  python:
+    source: tools/create_worksheet.py

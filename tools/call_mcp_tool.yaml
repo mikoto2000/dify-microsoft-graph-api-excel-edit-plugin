@@ -1,0 +1,35 @@
+identity:
+  name: call_mcp_tool
+  author: mikoto2000
+  label:
+    en_US: "Call Excel MCP Tool"
+    ja_JP: "Excel MCP Tool 呼び出し"
+description:
+  human:
+    en_US: "Calls any tool exposed by the Excel MCP server."
+    ja_JP: "Excel MCP サーバーが公開する任意の tool を呼び出します。"
+  llm: Calls an Excel MCP tool by name with JSON arguments.
+parameters:
+  - name: mcp_tool_name
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "MCP tool name"
+      ja_JP: "MCP tool name"
+    human_description:
+      en_US: "Name of the Excel MCP tool to call."
+      ja_JP: "呼び出す Excel MCP tool の名前です。"
+  - name: arguments_json
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Arguments JSON"
+      ja_JP: "Arguments JSON"
+    human_description:
+      en_US: "JSON object passed as MCP tool arguments."
+      ja_JP: "MCP tool に渡す JSON object です。"
+extra:
+  python:
+    source: tools/call_mcp_tool.py

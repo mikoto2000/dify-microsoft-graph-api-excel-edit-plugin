@@ -1,0 +1,65 @@
+identity:
+  name: set_range_values
+  author: mikoto2000
+  label:
+    en_US: "Set Range Values"
+    ja_JP: "範囲値書き込み"
+description:
+  human:
+    en_US: "Writes a two-dimensional JSON array to an Excel worksheet range."
+    ja_JP: "Writes a two-dimensional JSON array to an Excel worksheet range."
+  llm: Writes a two-dimensional JSON array to an Excel worksheet range.
+parameters:
+  - name: siteId
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "SharePoint site ID"
+      ja_JP: "SharePoint site ID"
+    human_description:
+      en_US: "SharePoint site ID in tenant.sharepoint.com,site-guid,web-guid format."
+      ja_JP: "tenant.sharepoint.com,site-guid,web-guid 形式の SharePoint site ID です。"
+  - name: filePath
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Excel file path"
+      ja_JP: "Excel file path"
+    human_description:
+      en_US: "Excel file name or root-relative path in the SharePoint drive."
+      ja_JP: "SharePoint drive 内の Excel ファイル名またはルート相対パスです。"
+  - name: worksheetName
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Worksheet name"
+      ja_JP: "Worksheet name"
+    human_description:
+      en_US: "Worksheet name in the Excel workbook."
+      ja_JP: "Excel workbook 内のワークシート名です。"
+  - name: startCellAddress
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Start cell address"
+      ja_JP: "Start cell address"
+    human_description:
+      en_US: "A1-style start cell address, such as A1 or C3."
+      ja_JP: "A1 や C3 などの A1 形式の開始セルアドレスです。"
+  - name: values_json
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Values JSON"
+      ja_JP: "Values JSON"
+    human_description:
+      en_US: "Two-dimensional JSON array, for example [[\"No.\",\"Name\"],[1,\"Alice\"]]."
+      ja_JP: "二次元 JSON 配列です。例 [[\"No.\",\"Name\"],[1,\"Alice\"]]"
+extra:
+  python:
+    source: tools/set_range_values.py

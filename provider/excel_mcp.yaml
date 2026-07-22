@@ -1,0 +1,116 @@
+identity:
+  author: mikoto2000
+  name: excel_mcp
+  label:
+    en_US: Excel MCP
+    ja_JP: Excel MCP
+  description:
+    en_US: Calls an Excel MCP server using Microsoft OAuth On-Behalf-Of tokens.
+    ja_JP: Microsoft OAuth On-Behalf-Of トークンで Excel MCP サーバーを呼び出します。
+  icon: icon.svg
+  tags:
+    - productivity
+    - business
+oauth_schema:
+  client_schema:
+    - name: tenant_id
+      type: text-input
+      required: true
+      label:
+        en_US: Microsoft Entra tenant ID
+        ja_JP: Microsoft Entra tenant ID
+      url: https://learn.microsoft.com/en-us/entra/fundamentals/how-to-find-tenant
+    - name: client_id
+      type: secret-input
+      required: true
+      label:
+        en_US: Dify plugin OAuth client ID
+        ja_JP: Dify plugin OAuth client ID
+      url: https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app
+    - name: client_secret
+      type: secret-input
+      required: true
+      label:
+        en_US: Dify plugin OAuth client secret
+        ja_JP: Dify plugin OAuth client secret
+    - name: excel_mcp_scope
+      type: text-input
+      required: true
+      label:
+        en_US: Excel MCP API scope
+        ja_JP: Excel MCP API scope
+      placeholder:
+        en_US: api://<excel-mcp-client-id>/access_as_user
+        ja_JP: api://<excel-mcp-client-id>/access_as_user
+    - name: excel_mcp_url
+      type: text-input
+      required: true
+      label:
+        en_US: Excel MCP endpoint URL
+        ja_JP: Excel MCP endpoint URL
+      placeholder:
+        en_US: https://excel-mcp.example.com/mcp
+        ja_JP: https://excel-mcp.example.com/mcp
+      help:
+        en_US: Streamable HTTP MCP endpoint of the Excel MCP server.
+        ja_JP: Excel MCP サーバーの Streamable HTTP MCP endpoint です。
+    - name: request_timeout_seconds
+      type: text-input
+      required: false
+      label:
+        en_US: Request timeout seconds
+        ja_JP: Request timeout seconds
+      placeholder:
+        en_US: "60"
+        ja_JP: "60"
+  credentials_schema:
+    - name: access_token
+      type: secret-input
+      label:
+        en_US: Access token
+        ja_JP: Access token
+    - name: refresh_token
+      type: secret-input
+      label:
+        en_US: Refresh token
+        ja_JP: Refresh token
+    - name: expires_at
+      type: secret-input
+      label:
+        en_US: Expires at
+        ja_JP: Expires at
+    - name: excel_mcp_url
+      type: text-input
+      label:
+        en_US: Excel MCP endpoint URL
+        ja_JP: Excel MCP endpoint URL
+    - name: request_timeout_seconds
+      type: text-input
+      label:
+        en_US: Request timeout seconds
+        ja_JP: Request timeout seconds
+tools:
+  - tools/call_mcp_tool.yaml
+  - tools/create_empty_excel_file.yaml
+  - tools/list_worksheets.yaml
+  - tools/set_range_values.yaml
+  - tools/get_cell_value.yaml
+  - tools/get_site_default_drive.yaml
+  - tools/upload_file_base64.yaml
+  - tools/download_file_base64.yaml
+  - tools/get_drive_item_by_path.yaml
+  - tools/create_excel_session.yaml
+  - tools/close_excel_session.yaml
+  - tools/create_worksheet.yaml
+  - tools/rename_worksheet.yaml
+  - tools/set_cell_value.yaml
+  - tools/get_used_range.yaml
+  - tools/get_range_values.yaml
+  - tools/add_row.yaml
+  - tools/add_rows.yaml
+  - tools/insert_row.yaml
+  - tools/insert_rows.yaml
+  - tools/update_row.yaml
+extra:
+  python:
+    source: provider/excel_mcp.py

@@ -1,0 +1,25 @@
+identity:
+  name: get_site_default_drive
+  author: mikoto2000
+  label:
+    en_US: "Get Site Default Drive"
+    ja_JP: "SharePoint サイト既定ドライブ取得"
+description:
+  human:
+    en_US: "Gets the default document drive for a SharePoint site."
+    ja_JP: "Gets the default document drive for a SharePoint site."
+  llm: Gets the default document drive for a SharePoint site.
+parameters:
+  - name: siteId
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "SharePoint site ID"
+      ja_JP: "SharePoint site ID"
+    human_description:
+      en_US: "SharePoint site ID in tenant.sharepoint.com,site-guid,web-guid format."
+      ja_JP: "tenant.sharepoint.com,site-guid,web-guid 形式の SharePoint site ID です。"
+extra:
+  python:
+    source: tools/get_site_default_drive.py

@@ -1,0 +1,65 @@
+identity:
+  name: set_cell_value
+  author: mikoto2000
+  label:
+    en_US: "Set Cell Value"
+    ja_JP: "セル値書き込み"
+description:
+  human:
+    en_US: "Writes a JSON value to a single cell."
+    ja_JP: "Writes a JSON value to a single cell."
+  llm: Writes a JSON value to a single cell.
+parameters:
+  - name: siteId
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "SharePoint site ID"
+      ja_JP: "SharePoint site ID"
+    human_description:
+      en_US: "SharePoint site ID in tenant.sharepoint.com,site-guid,web-guid format."
+      ja_JP: "tenant.sharepoint.com,site-guid,web-guid 形式の SharePoint site ID です。"
+  - name: filePath
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Excel file path"
+      ja_JP: "Excel file path"
+    human_description:
+      en_US: "Excel file name or root-relative path in the SharePoint drive."
+      ja_JP: "SharePoint drive 内の Excel ファイル名またはルート相対パスです。"
+  - name: worksheetName
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Worksheet name"
+      ja_JP: "Worksheet name"
+    human_description:
+      en_US: "Worksheet name in the Excel workbook."
+      ja_JP: "Excel workbook 内のワークシート名です。"
+  - name: cellAddress
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Cell address"
+      ja_JP: "Cell address"
+    human_description:
+      en_US: "A1-style cell address, such as B2."
+      ja_JP: "B2 などの A1 形式のセルアドレスです。"
+  - name: value_json
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Value JSON"
+      ja_JP: "Value JSON"
+    human_description:
+      en_US: "JSON value to write, for example \"hello\", 123, true, or null."
+      ja_JP: "書き込む JSON 値です。例: \"hello\", 123, true, null"
+extra:
+  python:
+    source: tools/set_cell_value.py
