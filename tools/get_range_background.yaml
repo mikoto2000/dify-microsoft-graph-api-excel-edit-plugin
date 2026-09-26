@@ -1,0 +1,55 @@
+identity:
+  name: get_range_background
+  author: mikoto2000
+  label:
+    en_US: "Get Range Background"
+    ja_JP: "範囲背景取得"
+description:
+  human:
+    en_US: "Gets background color, preserving null and empty values. Null may mean mixed or unavailable formatting, not necessarily cleared fill. Query individual cells for detail."
+    ja_JP: "背景色を取得し、null や空文字列も保持します。null は書式の混在や取得不能の場合もあり、塗りつぶしなしとは断定できません。詳細は単一セルで取得してください。"
+  llm: "Gets background color, preserving null and empty values. Null may mean mixed or unavailable formatting, not necessarily cleared fill. Query individual cells for detail."
+parameters:
+  - name: siteId
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "SharePoint site ID"
+      ja_JP: "SharePoint site ID"
+    human_description:
+      en_US: "SharePoint site ID in tenant.sharepoint.com,site-guid,web-guid format."
+      ja_JP: "tenant.sharepoint.com,site-guid,web-guid 形式の SharePoint site ID です。"
+  - name: filePath
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Excel file path"
+      ja_JP: "Excel file path"
+    human_description:
+      en_US: "Excel file name or root-relative path in the SharePoint drive."
+      ja_JP: "SharePoint drive 内の Excel ファイル名またはルート相対パスです。"
+  - name: worksheetName
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Worksheet name"
+      ja_JP: "Worksheet name"
+    human_description:
+      en_US: "Worksheet name in the Excel workbook."
+      ja_JP: "Excel workbook 内のワークシート名です。"
+  - name: rangeAddress
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Range address"
+      ja_JP: "Range address"
+    human_description:
+      en_US: "A1-style range address, such as A1 or A1:C10."
+      ja_JP: "A1 や A1:C10 などの A1 形式の範囲アドレスです。"
+extra:
+  python:
+    source: tools/get_range_background.py

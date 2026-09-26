@@ -38,3 +38,18 @@ Excel MCP サーバーは、そのトークンを On-Behalf-Of Flow で Microsof
 - `list_worksheets`
 - `set_range_values`
 - `get_cell_value`
+
+- `set_range_format`: 範囲のフォント・文字色・配置・表示形式を設定
+- `set_range_background`: 範囲の背景色を設定、または塗りつぶしを解除
+- `get_range_format`: 範囲のフォント・文字色・配置・セルごとの表示形式を取得
+- `get_range_background`: 範囲の背景色を取得
+
+### 書式・背景ツール
+
+4つのツールはいずれも `siteId`、`filePath`、`worksheetName`、`rangeAddress` が必須です。`rangeAddress` は `A1` のような単一セル、または `A1:C10` のような範囲を指定します。対応する4つのツールを実装した MicrosoftGraphApiExcelEditMcp が必要です。
+
+`set_range_format` の任意項目は `bold`、`italic`、`fontName`、`fontSize`、`fontColor`、`horizontalAlignment`、`verticalAlignment`、`wrapText`、`numberFormat` です。少なくとも1項目を指定してください。省略・null・空文字列の項目は送信せず、既存の設定を維持します。`bold`、`italic`、`wrapText` は明示的な `false` で解除できます。`fontSize` は0より大きいポイント数、`fontColor` は `#RRGGBB` 形式です。`numberFormat` は `#,##0.00`、`yyyy-mm-dd` などの文字列を範囲全体に適用します。更新途中に失敗すると、それまでの変更は残る場合があります。
+
+`set_range_background` は `color` に `#FFFF00` などの `#RRGGBB` 形式の色を指定します。解除時は `color` を省略し、`clear` を `true` にしてください。`color` と `clear: true` は同時に指定できません。
+
+取得ツールは MCP の結果を JSON として返します。`get_range_format` の `numberFormat` はセルごとの二次元配列（または取得不能時の `null`）です。`get_range_background` の `color` は `null` や空文字列も保持します。書式の混在・取得不能による `null` を「塗りつぶしなし」と断定せず、詳細が必要なら単一セルを指定してください。

@@ -1,0 +1,154 @@
+identity:
+  name: set_range_format
+  author: mikoto2000
+  label:
+    en_US: "Set Range Format"
+    ja_JP: "範囲書式設定"
+description:
+  human:
+    en_US: "Sets font, alignment and number format. Specify at least one option; omitted options are unchanged. A failure may leave earlier changes applied."
+    ja_JP: "フォント・配置・表示形式を設定します。少なくとも1項目を指定し、省略した項目は変更しません。途中で失敗した場合、適用済みの変更は残ります。"
+  llm: "Sets font, alignment and number format. Specify at least one option; omitted options are unchanged. A failure may leave earlier changes applied."
+parameters:
+  - name: siteId
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "SharePoint site ID"
+      ja_JP: "SharePoint site ID"
+    human_description:
+      en_US: "SharePoint site ID in tenant.sharepoint.com,site-guid,web-guid format."
+      ja_JP: "tenant.sharepoint.com,site-guid,web-guid 形式の SharePoint site ID です。"
+  - name: filePath
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Excel file path"
+      ja_JP: "Excel file path"
+    human_description:
+      en_US: "Excel file name or root-relative path in the SharePoint drive."
+      ja_JP: "SharePoint drive 内の Excel ファイル名またはルート相対パスです。"
+  - name: worksheetName
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Worksheet name"
+      ja_JP: "Worksheet name"
+    human_description:
+      en_US: "Worksheet name in the Excel workbook."
+      ja_JP: "Excel workbook 内のワークシート名です。"
+  - name: rangeAddress
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Range address"
+      ja_JP: "Range address"
+    human_description:
+      en_US: "A1-style range address, such as A1 or A1:C10."
+      ja_JP: "A1 や A1:C10 などの A1 形式の範囲アドレスです。"
+  - name: bold
+    type: boolean
+    required: false
+    form: llm
+    label:
+      en_US: "Bold"
+      ja_JP: "太字"
+    human_description:
+      en_US: "Set true to enable, false to disable; omit to leave unchanged."
+      ja_JP: "true で有効、false で解除します。省略時は変更しません。"
+    llm_description: "Set true to enable, false to disable; omit to leave unchanged."
+  - name: italic
+    type: boolean
+    required: false
+    form: llm
+    label:
+      en_US: "Italic"
+      ja_JP: "斜体"
+    human_description:
+      en_US: "Set true to enable, false to disable; omit to leave unchanged."
+      ja_JP: "true で有効、false で解除します。省略時は変更しません。"
+    llm_description: "Set true to enable, false to disable; omit to leave unchanged."
+  - name: fontName
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Font name"
+      ja_JP: "フォント名"
+    human_description:
+      en_US: "Font name, such as Calibri. Omit to leave unchanged."
+      ja_JP: "Calibri などのフォント名。省略時は変更しません。"
+    llm_description: "Font name, such as Calibri. Omit to leave unchanged."
+  - name: fontSize
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: "Font size"
+      ja_JP: "フォントサイズ"
+    human_description:
+      en_US: "Font size in points, greater than zero. Omit to leave unchanged."
+      ja_JP: "0 より大きいポイント単位のサイズ。省略時は変更しません。"
+    llm_description: "Font size in points, greater than zero. Omit to leave unchanged."
+  - name: fontColor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Font color"
+      ja_JP: "文字色"
+    human_description:
+      en_US: "Font color in #RRGGBB format. Omit to leave unchanged."
+      ja_JP: "#RRGGBB 形式の文字色。省略時は変更しません。"
+    llm_description: "Font color in #RRGGBB format. Omit to leave unchanged."
+  - name: horizontalAlignment
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Horizontal alignment"
+      ja_JP: "水平配置"
+    human_description:
+      en_US: "General, Left, Center, Right, Fill, Justify, CenterAcrossSelection or Distributed. Omit to leave unchanged."
+      ja_JP: "General、Left、Center、Right、Fill、Justify、CenterAcrossSelection、Distributed。省略時は変更しません。"
+    llm_description: "General, Left, Center, Right, Fill, Justify, CenterAcrossSelection or Distributed. Omit to leave unchanged."
+  - name: verticalAlignment
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Vertical alignment"
+      ja_JP: "垂直配置"
+    human_description:
+      en_US: "Top, Center, Bottom, Justify or Distributed. Omit to leave unchanged."
+      ja_JP: "Top、Center、Bottom、Justify、Distributed。省略時は変更しません。"
+    llm_description: "Top, Center, Bottom, Justify or Distributed. Omit to leave unchanged."
+  - name: wrapText
+    type: boolean
+    required: false
+    form: llm
+    label:
+      en_US: "Wrap text"
+      ja_JP: "折り返し"
+    human_description:
+      en_US: "Set true to enable, false to disable; omit to leave unchanged."
+      ja_JP: "true で有効、false で解除します。省略時は変更しません。"
+    llm_description: "Set true to enable, false to disable; omit to leave unchanged."
+  - name: numberFormat
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Number format"
+      ja_JP: "表示形式"
+    human_description:
+      en_US: "One Excel number format applied uniformly, such as #,##0.00, yyyy-mm-dd or 0.00%. Omit to leave unchanged."
+      ja_JP: "#,##0.00、yyyy-mm-dd、0.00% などの表示形式文字列を範囲全体に設定します。省略時は変更しません。"
+    llm_description: "One Excel number format applied uniformly, such as #,##0.00, yyyy-mm-dd or 0.00%. Omit to leave unchanged."
+extra:
+  python:
+    source: tools/set_range_format.py

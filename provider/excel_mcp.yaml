@@ -106,6 +106,10 @@ tools:
   - tools/set_cell_value.yaml
   - tools/get_used_range.yaml
   - tools/get_range_values.yaml
+  - tools/set_range_format.yaml
+  - tools/set_range_background.yaml
+  - tools/get_range_format.yaml
+  - tools/get_range_background.yaml
   - tools/add_row.yaml
   - tools/add_rows.yaml
   - tools/insert_row.yaml
